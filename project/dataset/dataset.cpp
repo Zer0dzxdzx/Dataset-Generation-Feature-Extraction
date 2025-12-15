@@ -5,7 +5,10 @@
 
 using namespace std;
 
-// 生成完全随机的数组
+// ============================================================================
+// Data Generation Functions
+// ============================================================================
+
 vector<int> generateRandom(int n) {
     vector<int> arr(n);
     random_device rd;
@@ -18,15 +21,15 @@ vector<int> generateRandom(int n) {
     return arr;
 }
 
-// 生成几乎有序的数组（少量交换）
 vector<int> generateNearlySorted(int n, int swaps) {
     vector<int> arr(n);
-    // 先生成完全有序的数组
+    
+    // Generate a fully sorted array first
     for (int i = 0; i < n; i++) {
         arr[i] = i + 1;
     }
     
-    // 进行指定次数的随机交换
+    // Perform random swaps to introduce disorder
     random_device rd;
     mt19937 gen(rd());
     uniform_int_distribution<> dis(0, n - 1);
@@ -40,7 +43,6 @@ vector<int> generateNearlySorted(int n, int swaps) {
     return arr;
 }
 
-// 生成完全逆序的数组
 vector<int> generateReversed(int n) {
     vector<int> arr(n);
     for (int i = 0; i < n; i++) {
@@ -49,7 +51,6 @@ vector<int> generateReversed(int n) {
     return arr;
 }
 
-// 生成仅有少数唯一元素的数组
 vector<int> generateFewUnique(int n, int uniqueCount) {
     vector<int> arr(n);
     random_device rd;
@@ -62,7 +63,6 @@ vector<int> generateFewUnique(int n, int uniqueCount) {
     return arr;
 }
 
-// 生成大规模随机数组 (n > 1000)
 vector<int> generateLargeRandom(int n) {
     vector<int> arr(n);
     random_device rd;
@@ -75,17 +75,21 @@ vector<int> generateLargeRandom(int n) {
     return arr;
 }
 
-// 获取数据集大小
+// ============================================================================
+// Feature Extraction Functions
+// ============================================================================
+
 int getDatasetSize(vector<int>& arr) {
     return arr.size();
 }
 
-// 计算有序度（统计相邻元素正序的比例）
 double calculateSortedness(vector<int>& arr) {
+    // Arrays with 0 or 1 element are considered fully sorted
     if (arr.size() <= 1) {
         return 100.0;
     }
     
+    // Count adjacent pairs in correct sorted order
     int orderedPairs = 0;
     for (size_t i = 0; i < arr.size() - 1; i++) {
         if (arr[i] <= arr[i + 1]) {
@@ -93,15 +97,17 @@ double calculateSortedness(vector<int>& arr) {
         }
     }
     
+    // Return percentage of ordered pairs
     return (orderedPairs * 100.0) / (arr.size() - 1);
 }
 
-// 计算唯一元素比例
 double calculateUniqueRatio(vector<int>& arr) {
     if (arr.empty()) {
         return 0.0;
     }
     
+    // Use set to count unique elements efficiently
     set<int> uniqueElements(arr.begin(), arr.end());
-    return (uniqueElements.size() * 1.0) / arr.size();
+    return static_cast<double>(uniqueElements.size()) / arr.size();
 }
+
